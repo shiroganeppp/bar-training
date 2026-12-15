@@ -1,56 +1,207 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>カクテルクイズ</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172923">
+  <title>BAR TRAINING | Cocktail Knowledge</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
 
-    <h1>🍸カクテルレシピクイズ</h1>
+ 
 
-    <h2 id="cocktailName" style="display:none;"></h2>
-<p id="cocktailWord"></p>
-    <p id="recipe">
-    </p>
+    <a href="#" class="brand">
+      <span class="brand-mark">B</span>
+      <span class="brand-name">BAR TRAINING</span>
+    </a>
+    <span class="header-caption">COCKTAIL KNOWLEDGE</span>
+  </header>
+ <!-- カクテル図鑑画面 -->
+  <section id="cocktailBookScreen" class="book-screen" hidden>
+    <div class="book-header">
+      <button class="back-button" onclick="backToHome()">
+        ← ホームに戻る
+      </button>
 
-    <div id="choices"></div>
+      <p class="eyebrow">COCKTAIL COLLECTION</p>
+      <h2>カクテル図鑑</h2>
+      <p class="book-description">
+        一杯ずつ、カクテルの知識を深めよう。
+      </p>
+    </div>
 
-    <h2 id="result"></h2>
-    <button id="showWordButton"
-        onclick="showWord()"
-        style="display:none;">
-    🍸 カクテル言葉を見る
-</button>
-    <hr>
+    <div class="book-search">
+      <input
+        type="search"
+        id="cocktailSearch"
+        placeholder="カクテル名で検索..."
+        oninput="searchCocktails()"
+      >
+    </div>
 
-<div id="scoreBoard">
+    <div id="cocktailBookList" class="cocktail-book-list"></div>
 
-    <span>✅正解 <span id="correctCount">0</span></span>
+    <div id="cocktailDetail" class="cocktail-detail" hidden>
+      <button class="back-button" onclick="closeCocktailDetail()">
+        ← 一覧に戻る
+      </button>
+      <div id="cocktailDetailContent"></div>
+    </div>
+  </section>
 
-    <span>❌不正解 <span id="wrongCount">0</span></span>
+    <!-- クイズ画面 -->
+    <section id="quizScreen" class="quiz-screen" hidden>
+      <div class="quiz-header">
+        <button class="back-button" onclick="backToHome()">← ホームに戻る</button>
+        <p class="eyebrow">COCKTAIL QUIZ</p>
+        <h2>レシピからカクテルを当てよう。</h2>
+        <p class="quiz-lead">材料と分量を見て、正しいカクテル名を選んでください。</p>
 
-    <span>📊正答率 <span id="accuracy">0</span>%</span>
-
+<div class="question-progress">
+  <div class="progress-label">
+    <span>QUESTION</span>
+    <strong id="questionProgress">1 / 10</strong>
+  </div>
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
 </div>
 
-    <script src="script.js"></script>
+      </div>
 
+      <div class="recipe-card">
+        <p class="card-label">COCKTAIL RECIPE</p>
+        <div id="quizImage"></div>
+<div id="recipe" class="recipe-content"></div>
+      </div>
+
+      <p class="choice-heading">このレシピのカクテル名は？</p>
+      <div id="choices" class="quiz-choices"></div>
+
+      <h2 id="result" class="quiz-result"></h2>
+
+      <button id="showWordButton" class="word-button"
+        onclick="showWord()" style="display:none;">
+        カクテル言葉を見る
+      </button>
+      <p id="cocktailWord" class="cocktail-word"></p>
+
+      <div class="quiz-actions">
+        <button id="nextQuestionButton" onclick="nextQuestion()" class="next-button" disabled>
+  次の問題へ →
+</button>
+        <button onclick="resetScore()" class="reset-button">スコアをリセット</button>
+      </div>
+
+      <div id="scoreBoard" class="score-board">
+        <div><span class="score-label">正解</span><strong id="correctCount">0</strong></div>
+        <div><span class="score-label">不正解</span><strong id="wrongCount">0</strong></div>
+        <div><span class="score-label">正答率</span><strong><span id="accuracy">0</span>%</strong></div>
+      </div>
+    </section>
+
+    <!-- 10問終了後の結果画面 -->
+    <section id="resultScreen" class="result-screen" hidden>
+      <p class="eyebrow">QUIZ COMPLETED</p>
+      <h2>お疲れさまでした。</h2>
+      <p class="result-description">
+        10問のカクテルクイズが終了しました。
+      </p>
+
+      <div class="final-score-card">
+        <p class="card-label">YOUR RESULT</p>
+        <div class="final-score">
+          <strong id="finalCorrect">0</strong>
+          <span> / 10</span>
+        </div>
+        <p class="final-score-label">正解数</p>
+
+        <div class="final-stats">
+          <div>
+            <span>不正解</span>
+            <strong id="finalWrong">0</strong>
+          </div>
+          <div>
+            <span>正答率</span>
+            <strong><span id="finalAccuracy">0</span>%</strong>
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-button" onclick="restartQuiz()">
+        もう一度挑戦する →
+      </button>
+
+      <button class="back-button result-back" onclick="backToHome()">
+        ホームに戻る
+      </button>
+    </section>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">LEARN THE ART OF COCKTAILS</p>
+        <h1>カクテルを、<br>もっと深く。</h1>
+        <p class="hero-description">
+          レシピを知る。名前を覚える。<br>
+          一杯の知識が、あなたのサービスを変える。
+        </p>
+        <button class="primary-button" onclick="startLearning()">
+          学習を始める <span>→</span>
+        </button>
+        <p class="hero-note">YOUR JOURNEY BEGINS WITH ONE GLASS.</p>
+      </div>
+      <div class="hero-decoration">
+        <div class="glass-circle">
+          <span>✧</span>
+          <div class="glass-icon">🍸</div>
+          <small>THE ART OF MIXOLOGY</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section">
+      <div class="section-heading">
+        <p class="eyebrow">EXPLORE & IMPROVE</p>
+        <h2>学習メニュー</h2>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" onclick="startLearning()">
+          <span class="menu-number">01 / LEARN</span>
+          <span class="menu-icon">✧</span>
+          <span class="menu-title">カクテルを学ぶ</span>
+          <span class="menu-description">レシピを見て、名前を当てよう。</span>
+          <span class="menu-arrow">→</span>
+        </button>
+
+        <button class="menu-card" onclick="openCocktailBook()">
+          <span class="menu-number">02 / BOOK</span>
+          <span class="menu-icon">◇</span>
+          <span class="menu-title">カクテル図鑑</span>
+          <span class="menu-description">カクテルの知識を深めよう。</span>
+          <span class="menu-arrow">→</span>
+        </button>
+
+        <button class="menu-card" onclick="showComingSoon()">
+          <span class="menu-number">03 / RECORD</span>
+          <span class="menu-icon">◎</span>
+          <span class="menu-title">学習記録</span>
+          <span class="menu-description">日々の成長を振り返ろう。</span>
+          <span class="menu-arrow">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>BAR TRAINING</span>
+    <span>CRAFT YOUR KNOWLEDGE.</span>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
-
-<br><br>
-
-<div id="menuButtons">
-
-    <button onclick="nextQuestion()">
-        次の問題
-    </button>
-
-    <button onclick="resetScore()">
-        リセット
-    </button>
-
-</div>

@@ -1,62 +1,1076 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+
+:root {
+  --green: #172923;
+  --green-light: #20382f;
+  --gold: #c5a46d;
+  --ivory: #f1ebdd;
+  --muted: #b8b5a9;
+  --line: rgba(197, 164, 109, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-    text-align: center;
-    font-family: sans-serif;
+  margin: 0;
+  background: var(--green);
+  color: var(--ivory);
+  font-family: "Noto Serif JP", serif;
+  min-height: 100vh;
 }
 
 button {
-    width: 200px;
-    height: 50px;
-    margin: 5px;
-    font-size: 18px;
+  font: inherit;
+  cursor: pointer;
 }
-#scoreBoard{
 
-    display:flex;
-
-    justify-content:space-around;
-
-    margin-top:20px;
-
-    font-size:24px;
-
-    font-weight:bold;
-
+.site-header {
+  min-height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
 }
-#menuButtons{
 
-    display: flex;
-
-    justify-content: center;
-
-    gap: 15px;
-
-    margin-top: 20px;
-
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--ivory);
+  text-decoration: none;
 }
-#choices {
 
-    display: flex;
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+}
 
-    justify-content: center;
+.brand-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
 
+.header-caption,
+.eyebrow {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.hero {
+  min-height: 510px;
+  padding: 80px 12%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background:
+    radial-gradient(ellipse at 80% 50%, rgba(197, 164, 109, 0.1), transparent 42%),
+    linear-gradient(120deg, #172923, #1c3028);
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero h1 {
+  margin: 25px 0;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.3;
+}
+
+.primary-button {
+  margin-top: 28px;
+  padding: 17px 30px;
+  min-width: 220px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #172923;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.primary-button span {
+  margin-left: 25px;
+}
+
+.primary-button:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.hero-note {
+  margin-top: 28px;
+  color: #8d978e;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.hero-decoration {
+  display: grid;
+  place-items: center;
+  width: 300px;
+  height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.glass-circle {
+  width: 245px;
+  height: 245px;
+  border: 1px solid rgba(197, 164, 109, 0.45);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+}
+
+.glass-circle > span {
+  font-size: 20px;
+}
+
+.glass-icon {
+  font-size: 85px;
+  filter: grayscale(0.4);
+  margin: 8px 0;
+}
+
+.glass-circle small {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.menu-section {
+  padding: 75px 8% 90px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.menu-card {
+  position: relative;
+  min-height: 220px;
+  padding: 25px;
+  text-align: left;
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: 0.3s;
+}
+
+.menu-card:hover {
+  background: var(--green-light);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.menu-number {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.menu-icon {
+  color: var(--gold);
+  font-size: 25px;
+  margin: 17px 0 8px;
+}
+
+.menu-title {
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.menu-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.menu-arrow {
+  position: absolute;
+  right: 25px;
+  bottom: 22px;
+  color: var(--gold);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    min-height: 68px;
+    padding: 0 6%;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
+
+  .header-caption {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 65px 8%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero-decoration {
+    width: 220px;
+    height: 220px;
+    align-self: center;
+  }
+
+  .glass-circle {
+    width: 180px;
+    height: 180px;
+  }
+
+  .glass-icon {
+    font-size: 65px;
+  }
+
+  .menu-section {
+    padding: 55px 7%;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-card {
+    min-height: 185px;
+  }
+
+  .site-footer {
+    padding: 22px 6%;
+    font-size: 9px;
+  }
+}
+.quiz-screen[hidden] {
+  display: none;
+}
+
+.quiz-screen {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 65px 24px 90px;
+  text-align: center;
+}
+
+.quiz-header {
+  margin-bottom: 40px;
+}
+
+.quiz-header h2 {
+  margin: 18px 0 12px;
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.quiz-lead {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.back-button {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 0 35px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  font-size: 13px;
+  text-align: left;
+}
+
+.recipe-card {
+  max-width: 600px;
+  margin: 0 auto 38px;
+  padding: 35px 20px;
+  background: var(--ivory);
+  color: var(--green);
+  border: 1px solid var(--gold);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.card-label {
+  margin: 0;
+  color: #8c7045;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.recipe-glass {
+  margin: 18px 0;
+  font-size: 48px;
+}
+
+.recipe-content {
+  font-size: 19px;
+  line-height: 2.1;
+  letter-spacing: 1px;
+}
+
+.choice-heading {
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.quiz-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0 auto;
+}
+
+.quiz-choices .choiceButton {
+  width: 100%;
+  min-height: 75px;
+  height: auto;
+  margin: 0;
+  padding: 15px 10px;
+  border: 1px solid var(--line);
+  background: var(--green-light);
+  color: var(--ivory);
+  font-size: 15px;
+  transition: 0.25s;
+}
+
+.quiz-choices .choiceButton:hover {
+  border-color: var(--gold);
+  background: #2a4438;
+}
+
+.quiz-result {
+  min-height: 35px;
+  margin: 30px 0 15px;
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.word-button,
+.next-button {
+  width: auto;
+  height: auto;
+  margin: 8px;
+  padding: 14px 25px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--green);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.word-button {
+  background: transparent;
+  color: var(--gold);
+}
+
+.cocktail-word {
+  color: var(--ivory);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.quiz-actions {
+  margin-top: 25px;
+}
+
+.reset-button {
+  width: auto;
+  height: auto;
+  margin: 8px;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.score-board,
+#scoreBoard {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 45px;
+  padding: 25px 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ivory);
+}
+
+.score-board > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-board strong {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.score-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .quiz-screen {
+    padding: 40px 18px 65px;
+  }
+
+  .quiz-header h2 {
+    font-size: 23px;
+    letter-spacing: 1px;
+  }
+
+  .recipe-card {
+    padding: 28px 15px;
+  }
+
+  .quiz-choices {
+    grid-template-columns: 1fr;
     gap: 10px;
+  }
 
-    flex-wrap: wrap;
+  .quiz-choices .choiceButton {
+    min-height: 60px;
+    font-size: 16px;
+  }
 
+  .score-board,
+  #scoreBoard {
+    gap: 20px;
+    font-size: 15px;
+  }
+
+  .score-board strong {
+    font-size: 23px;
+  }
 }
-.choiceButton {
 
-    width: 200px;
+/* ===== クイズ画面の仕上げ ===== */
 
-    height: 70px;
-
+/* 選択肢を3つ横並びに */
+.quiz-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 850px;
+  margin: 0 auto;
 }
-#cocktailWord {
 
-    font-size: 22px;
+/* 選択肢の基本デザイン */
+.quiz-choices .choiceButton {
+  width: 100%;
+  min-height: 76px;
+  padding: 16px 10px;
+  border: 1px solid rgba(197, 164, 109, 0.5);
+  border-radius: 3px;
+  background: #20382f;
+  color: var(--ivory);
+  font-size: 16px;
+  letter-spacing: 1px;
+  transition: background 0.25s, border-color 0.25s;
+}
 
-    font-weight: bold;
+.quiz-choices .choiceButton:hover:not(:disabled) {
+  background: #30483b;
+  border-color: var(--gold);
+}
 
-    color: #555;
+/* 回答後の正解 */
+.quiz-choices .choiceButton.correct-choice {
+  background: #b69a64;
+  border: 1px solid #d9bd85;
+  color: #172923;
+}
 
+/* 回答後の不正解 */
+.quiz-choices .choiceButton.incorrect-choice {
+  background: #593b3a;
+  border: 1px solid #80514c;
+  color: #f1ebdd;
+}
+
+/* 回答後は選択できない */
+.quiz-choices .choiceButton:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+/* 正解メッセージ */
+.quiz-result.is-correct {
+  color: #d8bd83;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+/* 不正解メッセージ */
+.quiz-result.is-incorrect {
+  color: #d28b7e;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+/* カクテル言葉 */
+.cocktail-word {
+  margin: 18px auto;
+  color: var(--gold);
+  font-size: 16px;
+  line-height: 2;
+}
+
+/* スマホでは縦並び */
+@media (max-width: 600px) {
+  .quiz-choices {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .quiz-choices .choiceButton {
+    min-height: 62px;
+    font-size: 16px;
+  }
+
+  .quiz-result.is-correct {
+    font-size: 20px;
+  }
+
+  .quiz-result.is-incorrect {
+    font-size: 17px;
+  }
+}
+
+/* ===== 正解・不正解メッセージの色を修正 ===== */
+
+#result.quiz-result {
+  display: block;
+  min-height: 40px;
+  margin: 30px 0 20px;
+  background: transparent;
+  font-weight: 600;
+}
+
+#result.quiz-result.is-correct {
+  color: #d8bd83 !important;
+}
+
+#result.quiz-result.is-incorrect {
+  color: #d28b7e !important;
+}
+
+/* ===== 10問クイズの進捗表示 ===== */
+
+.question-progress {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  text-align: left;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.progress-label strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(241, 235, 221, 0.15);
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 10%;
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.35s ease;
+}
+
+/* 次の問題ボタン */
+.next-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ===== 最終結果画面 ===== */
+
+.result-screen[hidden] {
+  display: none;
+}
+
+.result-screen {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 75px 24px 100px;
+  text-align: center;
+}
+
+.result-screen h2 {
+  margin: 20px 0 12px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.result-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.final-score-card {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 40px 25px;
+  background: var(--ivory);
+  color: var(--green);
+  border: 1px solid var(--gold);
+}
+
+.final-score {
+  margin: 20px 0 5px;
+  color: #987b4b;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.final-score strong {
+  font-size: 76px;
+  font-weight: 500;
+}
+
+.final-score span {
+  font-size: 30px;
+}
+
+.final-score-label {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.final-stats {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(23, 41, 35, 0.2);
+}
+
+.final-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.final-stats span {
+  font-size: 12px;
+}
+
+.final-stats strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.result-back {
+  display: block;
+  margin: 20px auto;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .result-screen {
+    padding: 55px 18px 75px;
+  }
+
+  .result-screen h2 {
+    font-size: 24px;
+  }
+
+  .final-score-card {
+    padding: 30px 15px;
+  }
+
+  .final-stats {
+    gap: 45px;
+  }
+}
+.final-stats strong span {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+/* ===== カクテル図鑑 ===== */
+
+/* 図鑑全体 */
+.book-screen {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 65px 8% 100px;
+}
+
+.book-screen h1 {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+
+.book-screen > p {
+  color: var(--muted);
+  line-height: 2;
+}
+
+/* 検索欄 */
+#cocktailSearch {
+  width: 100%;
+  max-width: 420px;
+  margin: 15px 0 35px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  outline: none;
+  background: var(--green-light);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 14px;
+}
+
+#cocktailSearch::placeholder {
+  color: var(--muted);
+}
+
+#cocktailSearch:focus {
+  border-color: var(--gold);
+}
+
+/* カクテル一覧 */
+.cocktail-book-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* カクテルカード */
+.cocktail-book-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 145px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--ivory);
+  text-align: left;
+  transition: 0.3s;
+}
+
+.cocktail-book-card:hover {
+  background: var(--green-light);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.book-card-icon {
+  margin-bottom: 15px;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.book-card-image {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.book-card-name {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.book-card-label {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.book-card-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  color: var(--gold);
+}
+
+/* 検索結果がない場合 */
+.book-empty {
+  color: var(--muted);
+  padding: 30px 0;
+}
+
+/* ===== カクテル詳細画面 ===== */
+
+.cocktail-detail {
+  margin-top: 35px;
+}
+
+.cocktail-detail-card {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 40px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  text-align: center;
+}
+
+.detail-glass {
+  margin: 25px 0;
+  font-size: 45px;
+}
+
+.cocktail-detail-card h2 {
+  margin: 15px 0 30px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.detail-divider {
+  height: 1px;
+  margin: 25px 0;
+  background: var(--line);
+}
+
+.detail-label {
+  margin: 0 0 15px;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.detail-recipe,
+.detail-word {
+  color: var(--ivory);
+  font-size: 16px;
+  line-height: 2.2;
+}
+
+@media (max-width: 700px) {
+  .book-screen {
+    padding: 45px 6% 70px;
+  }
+
+  .cocktail-book-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cocktail-book-card {
+    min-height: 135px;
+    padding: 16px;
+  }
+
+  .book-card-name {
+    font-size: 14px;
+  }
+
+  .cocktail-detail-card {
+    padding: 28px 18px;
+  }
+
+  .cocktail-detail-card h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cocktail-book-list {
+    grid-template-columns: 1fr;
+  }
+}
+/* 一覧・詳細の表示切り替えを正しく動かす */
+.cocktail-book-list[hidden],
+.cocktail-detail[hidden] {
+  display: none !important;
+}
+
+/* ===== スマホ表示の調整 ===== */
+
+@media (max-width: 700px) {
+
+  /* カクテル一覧を1列にする */
+  .cocktail-book-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* 横長のカードに変更 */
+  .cocktail-book-card {
+    min-height: 85px;
+    padding: 15px 18px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* グラスアイコン */
+  .book-card-icon {
+    margin: 0 16px 0 0;
+    flex-shrink: 0;
+  }
+
+  .book-card-image {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+  /* カクテル名 */
+  .book-card-name {
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+
+  /* VIEW RECIPEはスマホでは非表示 */
+  .book-card-label {
+    display: none;
+  }
+
+  /* 矢印の位置 */
+  .book-card-arrow {
+    right: 18px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  /* 詳細画面の横幅 */
+  .cocktail-detail-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 28px 18px;
+  }
+
+  /* フッターを縦並びにして横はみ出しを防ぐ */
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+.detail-image {
+  width: 100%;
+  max-width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 25px auto 35px;
+  display: block;
+  border: 1px solid var(--gold);
+}
+/* ===== クイズ画面のカクテル写真 ===== */
+
+.quiz-cocktail-image {
+  width: 100%;
+  max-width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 25px auto 30px;
+  display: block;
+  border: 1px solid var(--gold);
 }
