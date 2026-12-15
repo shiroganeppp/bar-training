@@ -1,7 +1,30 @@
 // ===== クイズ設定 =====
 
-const QUESTIONS_PER_SESSION = 50;
+const QUESTIONS_PER_SESSION = 20;
 
+// ===== 学習記録 =====
+
+const RECORD_KEY = "barTrainingRecords";
+
+function getLearningRecords() {
+  const savedRecords = localStorage.getItem(RECORD_KEY);
+
+  return savedRecords ? JSON.parse(savedRecords) : {
+    sessions: 0,
+    totalAnswers: 0,
+    totalCorrect: 0,
+    cocktailMistakes: {}
+  };
+}
+function saveLearningRecord() {
+  const records = getLearningRecords();
+
+  records.sessions += 1;
+  records.totalAnswers += sessionQuestions.length;
+  records.totalCorrect += correctCount;
+
+  localStorage.setItem(RECORD_KEY, JSON.stringify(records));
+}
 // ===== カクテルデータ =====
 
 const cocktails = [
@@ -562,6 +585,7 @@ function nextQuestion() {
   }
 }
 
+
 // ===== 10問終了・結果表示 =====
 
 function finishSession() {
@@ -569,13 +593,12 @@ function finishSession() {
   const resultScreen = document.getElementById("resultScreen");
   const bookScreen = document.getElementById("cocktailBookScreen");
 
-if (bookScreen) bookScreen.hidden = true;
-
+  if (bookScreen) bookScreen.hidden = true;
   if (quiz) quiz.hidden = true;
+  if (resultScreen) resultScreen.hidden = false;
 
-  if (resultScreen) {
-    resultScreen.hidden = false;
-  }
+  // 学習記録を保存
+  saveLearningRecord();
 
   const accuracy = Math.round(
     (correctCount / sessionQuestions.length) * 100
@@ -586,6 +609,65 @@ if (bookScreen) bookScreen.hidden = true;
   document.getElementById("finalAccuracy").innerText = accuracy;
 
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ===== 学習記録を画面に表示 =====
+
+function displayLearningRecord() {
+  const records = getLearningRecords();
+
+  const accuracy = records.totalAnswers === 0
+    ? 0
+    : Math.round(
+        (records.totalCorrect / records.totalAnswers) * 100
+      );
+
+  document.getElementById("recordSessions").innerText =
+    records.sessions;
+
+  document.getElementById("recordAnswers").innerText =
+    records.totalAnswers;
+
+  document.getElementById("recordCorrect").innerText =
+    records.totalCorrect;
+
+  document.getElementById("recordAccuracy").innerText =
+    accuracy;
+}
+
+// ===== 学習記録画面を開く =====
+
+function openLearningRecord() {
+  document.querySelector(".hero").style.display = "none";
+  document.querySelector(".menu-section").style.display = "none";
+
+  document.getElementById("quizScreen").hidden = true;
+  document.getElementById("resultScreen").hidden = true;
+  document.getElementById("cocktailBookScreen").hidden = true;
+
+  const recordScreen =
+    document.getElementById("learningRecordScreen");
+
+  recordScreen.hidden = false;
+
+  displayLearningRecord();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+// ===== 学習記録をリセット =====
+
+function resetLearningRecord() {
+  const confirmed = confirm(
+    "学習記録をすべてリセットしますか？\nこの操作は取り消せません。"
+  );
+
+  if (!confirmed) return;
+
+  localStorage.removeItem(RECORD_KEY);
+
+  displayLearningRecord();
+
+  alert("学習記録をリセットしました。");
 }
 
 // ===== スコア表示 =====
@@ -627,8 +709,10 @@ function backToHome() {
   const quiz = document.getElementById("quizScreen");
   const resultScreen = document.getElementById("resultScreen");
   const bookScreen = document.getElementById("cocktailBookScreen");
+  const recordScreen = document.getElementById("learningRecordScreen");
 
 if (bookScreen) bookScreen.hidden = true;
+if (recordScreen) recordScreen.hidden = true;
 
   if (quiz) quiz.hidden = true;
   if (resultScreen) resultScreen.hidden = true;

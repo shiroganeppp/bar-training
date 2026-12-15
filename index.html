@@ -32,6 +32,7 @@
         一杯ずつ、カクテルの知識を深めよう。
       </p>
     </div>
+    
 
     <div class="book-search">
       <input
@@ -51,6 +52,51 @@
       <div id="cocktailDetailContent"></div>
     </div>
   </section>
+  <!-- ===== 学習記録画面 ===== -->
+<section id="learningRecordScreen" hidden>
+  <div class="record-container">
+
+    <p class="section-label">YOUR PROGRESS</p>
+    <h2>LEARNING RECORD</h2>
+    <p class="record-description">あなたの学習記録</p>
+
+    <div class="record-grid">
+
+      <div class="record-card">
+        <p>学習回数</p>
+        <strong id="recordSessions">0</strong>
+        <span>回</span>
+      </div>
+
+      <div class="record-card">
+        <p>累計回答数</p>
+        <strong id="recordAnswers">0</strong>
+        <span>問</span>
+      </div>
+
+      <div class="record-card">
+        <p>累計正解数</p>
+        <strong id="recordCorrect">0</strong>
+        <span>問</span>
+      </div>
+
+      <div class="record-card">
+        <p>全体正答率</p>
+        <strong id="recordAccuracy">0</strong>
+        <span>%</span>
+      </div>
+
+    </div>
+
+    <button onclick="backToHome()" class="back-button">
+      ホームに戻る
+    </button>
+    <button onclick="resetLearningRecord()" class="reset-button">
+  学習記録をリセット
+</button>
+
+  </div>
+</section>
 
     <!-- クイズ画面 -->
     <section id="quizScreen" class="quiz-screen" hidden>
@@ -108,14 +154,14 @@
       <p class="eyebrow">QUIZ COMPLETED</p>
       <h2>お疲れさまでした。</h2>
       <p class="result-description">
-        10問のカクテルクイズが終了しました。
+        20問のカクテルクイズが終了しました。
       </p>
 
       <div class="final-score-card">
         <p class="card-label">YOUR RESULT</p>
         <div class="final-score">
           <strong id="finalCorrect">0</strong>
-          <span> / 10</span>
+          <span> / 20</span>
         </div>
         <p class="final-score-label">正解数</p>
 
@@ -138,30 +184,35 @@
       <button class="back-button result-back" onclick="backToHome()">
         ホームに戻る
       </button>
+      
     </section>
 
   <main>
     <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">LEARN THE ART OF COCKTAILS</p>
-        <h1>カクテルを、<br>もっと深く。</h1>
-        <p class="hero-description">
-          レシピを知る。名前を覚える。<br>
-          一杯の知識が、あなたのサービスを変える。
-        </p>
-        <button class="primary-button" onclick="startLearning()">
-          学習を始める <span>→</span>
-        </button>
-        <p class="hero-note">YOUR JOURNEY BEGINS WITH ONE GLASS.</p>
+
+  <div class="hero-decoration">
+    <div class="hero-photo">
+      <div class="hero-photo-overlay">
+        <p>THE ART OF MIXOLOGY</p>
+        <small>一杯の知識が、最高のおもてなしをつくる。</small>
       </div>
-      <div class="hero-decoration">
-        <div class="glass-circle">
-          <span>✧</span>
-          <div class="glass-icon">🍸</div>
-          <small>THE ART OF MIXOLOGY</small>
-        </div>
-      </div>
-    </section>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">LEARN THE ART OF COCKTAILS</p>
+    <h1>カクテルを、<br>もっと深く。</h1>
+    <p class="hero-description">
+      レシピを知る。名前を覚える。<br>
+      一杯の知識が、あなたのサービスを変える。
+    </p>
+    <button class="primary-button" onclick="startLearning()">
+      学習を始める <span>→</span>
+    </button>
+    <p class="hero-note">YOUR JOURNEY BEGINS WITH ONE GLASS.</p>
+  </div>
+
+</section>
 
     <section class="menu-section">
       <div class="section-heading">
@@ -186,13 +237,13 @@
           <span class="menu-arrow">→</span>
         </button>
 
-        <button class="menu-card" onclick="showComingSoon()">
-          <span class="menu-number">03 / RECORD</span>
-          <span class="menu-icon">◎</span>
-          <span class="menu-title">学習記録</span>
-          <span class="menu-description">日々の成長を振り返ろう。</span>
-          <span class="menu-arrow">→</span>
-        </button>
+        <button class="menu-card" onclick="openLearningRecord()">
+  <span class="menu-number">03 / RECORD</span>
+  <span class="menu-icon">◎</span>
+  <span class="menu-title">学習記録</span>
+  <span class="menu-description">日々の成長を振り返ろう。</span>
+  <span class="menu-arrow">→</span>
+</button>
       </div>
     </section>
   </main>
