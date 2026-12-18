@@ -1176,3 +1176,63 @@ button {
   background: #8b5b50;
   color: #fff;
 }
+
+/* ===== バーテンダー基礎知識クイズ ===== */
+
+#knowledgeChoices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+#knowledgeChoices .choice-button {
+  width: 100%;
+  min-height: 65px;
+  padding: 16px;
+  border: 1px solid rgba(197, 164, 109, 0.5);
+  border-radius: 3px;
+  background: #20382f;
+  color: var(--ivory);
+  font-size: 15px;
+  line-height: 1.8;
+  transition: 0.25s;
+}
+
+#knowledgeChoices .choice-button:hover:not(:disabled) {
+  background: #30483b;
+  border-color: var(--gold);
+}
+
+#knowledgeChoices .choice-button.correct {
+  background: #b69a64;
+  border: 1px solid #d9bd85;
+  color: #172923;
+}
+
+#knowledgeChoices .choice-button.incorrect {
+  background: #593b3a;
+  border: 1px solid #80514c;
+  color: #f1ebdd;
+}
+
+#knowledgeChoices .choice-button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+/* ===== BARTENDER'S TIP ===== */
+
+.detail-tip {
+  max-width: 520px;
+  margin: 15px auto 5px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: rgba(197, 164, 109, 0.06);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.2;
+  text-align: left;
+}
+

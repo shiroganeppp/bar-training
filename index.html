@@ -149,6 +149,68 @@
       </div>
     </section>
 
+
+<!-- バーテンダー基礎知識クイズ画面 -->
+<section id="knowledgeQuizScreen" class="quiz-screen" hidden>
+  <div class="quiz-header">
+    <button class="back-button" onclick="backToHome()">
+      ← ホームに戻る
+    </button>
+
+    <p class="eyebrow">BARTENDER KNOWLEDGE</p>
+    <h2>バーテンダー基礎知識クイズ</h2>
+    <p class="quiz-lead">
+      バーテンダーに必要な知識を身につけよう。
+    </p>
+  </div>
+
+  <div class="recipe-card">
+    <p class="card-label">KNOWLEDGE QUESTION</p>
+    <div id="knowledgeQuestion" class="recipe-content"></div>
+  </div>
+
+  <div id="knowledgeChoices" class="quiz-choices"></div>
+
+  <h2 id="knowledgeResult" class="quiz-result"></h2>
+
+  <div class="quiz-actions">
+    <button
+      id="knowledgeNextButton"
+      class="next-button"
+      onclick="nextKnowledgeQuestion()"
+      disabled
+    >
+      次の問題へ →
+    </button>
+  </div>
+
+</section>
+
+
+<!-- バーテンダー基礎知識クイズ結果画面 -->
+<section id="knowledgeResultScreen" class="quiz-screen" hidden>
+  <div class="quiz-header">
+    <p class="eyebrow">KNOWLEDGE QUIZ RESULT</p>
+    <h2>クイズ結果</h2>
+    <p class="quiz-lead">バーテンダー基礎知識クイズ</p>
+  </div>
+
+  <div class="recipe-card">
+    <p class="card-label">YOUR SCORE</p>
+    <h2 id="knowledgeFinalScore" class="final-score">0 / 10</h2>
+    <p id="knowledgeFinalMessage"></p>
+  </div>
+
+  <div class="quiz-actions">
+    <button class="next-button" onclick="startKnowledgeQuiz()">
+      もう一度挑戦する →
+    </button>
+    <button class="back-button" onclick="backToHome()">
+      ホームに戻る
+    </button>
+  </div>
+</section>
+
     <!-- 10問終了後の結果画面 -->
     <section id="resultScreen" class="result-screen" hidden>
       <p class="eyebrow">QUIZ COMPLETED</p>
@@ -229,8 +291,16 @@
           <span class="menu-arrow">→</span>
         </button>
 
+        <button class="menu-card" onclick="startKnowledgeQuiz()">
+  <span class="menu-number">02 / KNOWLEDGE</span>
+  <span class="menu-icon">✦</span>
+  <span class="menu-title">バーテンダー基礎知識</span>
+  <span class="menu-description">技術・接客・知識を身につけよう。</span>
+  <span class="menu-arrow">→</span>
+</button>
+
         <button class="menu-card" onclick="openCocktailBook()">
-          <span class="menu-number">02 / BOOK</span>
+          <span class="menu-number">03 / BOOK</span>
           <span class="menu-icon">◇</span>
           <span class="menu-title">カクテル図鑑</span>
           <span class="menu-description">カクテルの知識を深めよう。</span>
@@ -238,7 +308,7 @@
         </button>
 
         <button class="menu-card" onclick="openLearningRecord()">
-  <span class="menu-number">03 / RECORD</span>
+  <span class="menu-number">04 / RECORD</span>
   <span class="menu-icon">◎</span>
   <span class="menu-title">学習記録</span>
   <span class="menu-description">日々の成長を振り返ろう。</span>
